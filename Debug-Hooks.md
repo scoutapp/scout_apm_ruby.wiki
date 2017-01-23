@@ -4,8 +4,10 @@ For instance, to log a message each time the background worker runs, you could i
 
 ```ruby
 after_fork do |server, worker|
-  ScoutApm::Debug.instance.register_periodic_hook do
-    ScoutApm::Agent.instance.logger.debug("Background worker ran")
+  if defined?(ScoutApm::Agent) && defined?(ScoutApm::Debug)
+    ScoutApm::Debug.instance.register_periodic_hook do
+      ScoutApm::Agent.instance.logger.debug("Background worker ran")
+    end
   end
 end
 ```
